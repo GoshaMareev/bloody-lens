@@ -1,6 +1,8 @@
 """Batch stdout and stderr of the one selected Docker container."""
 
 import sys
+import re
+import datetime as dt
 import time
 import queue
 import threading
@@ -15,7 +17,23 @@ def pump(lines):
     lines.put(None)
 
 
-def main(key, source):
+def docker_event(key, source, cid, line):
+    # Docker CLI --timestamps emits RFC3339Nano even for historical --tail lines.
+    stamp, _, raw = line.partition(" ")
+    try:
+        when = dt.datetime.fromisoformat(stamp)
+        if not when.tzinfo or not raw.strip():
+            return None
+    except ValueError:
+        return None
+    return dict(
+        live.event(key, source, raw), cid=cid, event_ms=int(when.timestamp() * 1000)
+    )
+
+
+def main(key, source, cid):
+    if not re.fullmatch("[a-f0-9]{64}", cid):
+        raise ValueError("Неверный Docker ID")
     live.require(key)
     lines = queue.Queue(1024)
     threading.Thread(target=pump, args=(lines,), daemon=True).start()
@@ -35,7 +53,11 @@ def main(key, source):
                 lines.put(None)
                 break
             batch.append(line)
-        live.insert([live.event(key, source, row) for row in batch])
+        events = [
+            item for row in batch if (item := docker_event(key, source, cid, row))
+        ]
+        if events:
+            live.insert(events)
 
 
 if __name__ == "__main__":

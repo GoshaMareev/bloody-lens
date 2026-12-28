@@ -16,6 +16,7 @@ import store
 
 MODEL = "openai/gpt-4.1-mini"
 LOCK = threading.Lock()
+GENERATION = 0
 _KEY = ""
 BASE = "https://openrouter.ai/api/v1/"
 
@@ -65,7 +66,7 @@ def health():
 
 
 def configure(payload):
-    global _KEY
+    global _KEY, GENERATION
     if not isinstance(payload, dict) or not isinstance(payload.get("key"), str):
         raise ValueError("Нужен ключ OpenRouter")
     key = payload["key"].strip()
@@ -75,6 +76,7 @@ def configure(payload):
         with remote(key) as res:
             if not isinstance(json.load(res).get("data"), dict):
                 raise Unavailable("Не удалось проверить ключ")
+    GENERATION += 1
     _KEY = key
     return health()
 
@@ -332,19 +334,21 @@ SYSTEM = """Ты помощник анализа логов. Отвечай на
 EMPTY = "В выбранных источниках недостаточно данных для ответа. Уточните вопрос или добавьте документ."
 
 
-def generate(prompt, emit):
+def generate(prompt, emit, *, system=SYSTEM, max_tokens=340, capped=False):
     body = dict(
         model=MODEL,
         provider={"zdr": True, "data_collection": "deny"},
         stream=True,
         messages=[
-            dict(role="system", content=SYSTEM),
+            dict(role="system", content=system),
             dict(role="user", content=prompt),
         ],
         temperature=0.0,
         stream_options={"include_usage": True},
-        max_tokens=340,
+        max_tokens=max_tokens,
     )
+    if capped:
+        body["provider"]["max_price"] = {"prompt": 0.4, "completion": 1.6, "request": 0}
     text = ""
     cost = None
     if not _KEY:

@@ -15,6 +15,7 @@ import urllib.error
 import psycopg
 import live
 import metrics
+import incidents
 import urllib.parse as url
 
 import store
@@ -247,14 +248,29 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/live/snapshot":
                 with imports:
                     return self.send(live.snapshot(args), 201)
-            if path in ("/api/rag", "/api/rag/preview", "/api/rag/key"):
+            if path in (
+                "/api/rag",
+                "/api/rag/preview",
+                "/api/rag/key",
+                "/api/incidents/arm",
+                "/api/incidents/analyze",
+            ):
                 n = int(self.headers.get("Content-Length", 0))
                 if not 0 < n <= 65536:
                     raise ValueError("Недопустимый размер запроса")
                 try:
                     payload = json.loads(self.rfile.read(n))
+                    if not isinstance(payload, dict):
+                        raise ValueError("Нужен объект JSON")
+                    if path == "/api/incidents/analyze":
+                        return self.send(incidents.manual(payload))
+                    if path == "/api/incidents/arm":
+                        with rag.LOCK:
+                            return self.send(incidents.arm(payload.get("cid")))
                     if path == "/api/rag/key":
-                        return self.send(rag.configure(payload))
+                        with rag.LOCK:
+                            incidents.arm("")
+                            return self.send(rag.configure(payload))
                     if path == "/api/rag/preview":
                         return self.send(rag.answer(payload, preview=True))
                     if self.headers.get("Accept") == "application/x-ndjson":
@@ -279,6 +295,8 @@ class Handler(BaseHTTPRequestHandler):
                     store.overview.cache_clear()
                     return self.send({"ok": True})
             return self.send({"error": "Не найдено"}, 404)
+        if path == "/api/incidents":
+            return self.send(incidents.status())
         if path == "/api/metrics":
             with queries:
                 return self.send(metrics.report(args))
@@ -358,5 +376,6 @@ if __name__ == "__main__":
     live.init()
     metrics.init()
     demo()
+    incidents.init()
     print("Bloody Lens + Search ready")
     ThreadingHTTPServer(("0.0.0.0", 8080), Handler).serve_forever()

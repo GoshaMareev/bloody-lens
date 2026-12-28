@@ -191,7 +191,9 @@ function Chart({
 export function Metrics() {
   const [page, setPage] = useState<Data>()
   const [cid, select] = useState(() => new URLSearchParams(location.search).get('container') || '')
-  const [minutes, period] = useState('15')
+  const [minutes, period] = useState(() =>
+    new URLSearchParams(location.search).get('range') === 'day' ? '1440' : '15',
+  )
   const [paused, pause] = useState(false)
   const [error, fail] = useState('')
   const [hover, focus] = useState<number | null>(null)
@@ -359,7 +361,9 @@ export function Metrics() {
           <h2>
             Аномалии <small>{incidents.length}</small>
           </h2>
-          <span>Все контейнеры · UTC</span>
+          <a className="blue" href="#incidents">
+            Расследования →
+          </a>
         </div>
         {!incidents.length && (
           <p>

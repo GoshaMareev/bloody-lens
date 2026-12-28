@@ -54,7 +54,7 @@ services:
       retries: 3
   lens:
     build: .
-    image: bloody-lens-app:0.2
+    image: bloody-lens-app:0.3
     depends_on:
       postgres: {condition: service_healthy}
       clickhouse: {condition: service_healthy}

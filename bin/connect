@@ -4,5 +4,5 @@ set -eu
 cd "$(dirname "$0")/.."
 if [ "$#" != 2 ]; then echo 'Usage: ./bin/connect PROJECT_ID CONTAINER_NAME' >&2; exit 2; fi
 case "$2" in -*|'') exit 2;; esac
-docker container inspect "$2" --format '{{.Name}}' >/dev/null
-docker logs --tail "${LENS_TAIL:-0}" --follow "$2" 2>&1 | docker compose exec -T lens python bridge.py "$1" "$2"
+cid=$(docker container inspect "$2" --format '{{.Id}}')
+docker logs --timestamps --tail "${LENS_TAIL:-0}" --follow "$cid" 2>&1 | docker compose exec -T lens python bridge.py "$1" "$2" "$cid"

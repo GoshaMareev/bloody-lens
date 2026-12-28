@@ -2,11 +2,15 @@
 
 import json
 import time
-import live
-import metrics
-from urllib.request import Request, urlopen
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+import incidents
+import live
+import metrics
+import rag
 
 
 def call(path, payload=None, expected=200, **args):
@@ -68,7 +72,27 @@ print(
 # Feed deterministic data into the isolated ClickHouse. The integration
 # environment doesn't need a collector or access to the host Docker daemon.
 monitor = metrics.Monitor()
-start = int(time.time() * 1000) - 50000
+start = int(time.time() * 1000) - 65000
+
+
+# Historical Docker timestamps, identical source name on two different containers.
+def event_at(offset, code, cid="1" * 64, key="test-gateway"):
+    row = live.event(
+        key, "test-probe", json.dumps(dict(status=code, ms=950, path="/private-token"))
+    )
+    return dict(row, event_ms=start + offset, cid=cid)
+
+
+live.insert(
+    [
+        event_at(12000, 200),
+        event_at(30000, 503),
+        event_at(30100, 200),
+        event_at(30000, 504, "2" * 64),
+        event_at(30000, 502, key="bloody-lens"),
+        event_at(41000, 501),
+    ]
+)
 samples = []
 for i in range(10):
     sample = dict(
@@ -97,3 +121,58 @@ assert (
 )
 call("metrics", minutes=5, expected=400)
 print("OK: ClickHouse metrics, chart, incident peak, recovery and interval validation")
+
+for _ in range(12):
+    result = call("incidents")
+    if result["cases"] and result["cases"][0]["state"] == "ready":
+        break
+    time.sleep(1)
+(case,) = result["cases"]
+assert not result["ready"] and not result["grant"] and not case["automatic"]
+e = case["evidence"]
+assert e["project"] == "test-gateway" and e["during"]["codes"] == {"503": 1}
+assert e["before"]["http"] == 1 and e["during"]["http"] == 2
+assert e["metrics"]["cpu"]["before"] == 2 and e["metrics"]["cpu"]["during"] == 80
+assert "private-token" not in json.dumps(result) and "Очередь" in e["prompt"]
+call("incidents/arm", dict(cid=case["cid"]), 400)
+call("incidents/analyze", dict(id=case["id"], approved=e["prompt"]), 400)
+
+# Keep the mock worker separate from the real worker in the Compose server.
+connect = live.pg
+with connect() as db:
+    db.execute("CREATE SCHEMA mock_worker")
+    db.execute(
+        "CREATE TABLE mock_worker.investigations (LIKE public.investigations INCLUDING ALL)"
+    )
+
+
+def mock_database():
+    db = connect()
+    db.execute("SET search_path=mock_worker")
+    return db
+
+
+with (
+    patch.object(live, "pg", side_effect=mock_database),
+    patch.object(rag, "health", return_value={"ready": True}),
+    patch.object(incidents, "now", return_value=start + 29000),
+):
+    incidents.arm(case["cid"])
+    with (
+        patch.object(incidents, "now", return_value=start + 65000),
+        patch.object(rag, "generate", return_value=("demo", 0.0)) as generate,
+    ):
+        incidents.sync()
+        for _ in range(50):
+            saved = incidents.cases()[0]
+            if saved["state"] == "done":
+                break
+            time.sleep(0.05)
+        incidents.sync()
+        assert (
+            not incidents.policy() and saved["automatic"] and saved["answer"] == "demo"
+        )
+        assert generate.call_count == 1 and not incidents.reserve(saved, False)
+print(
+    "OK: incident isolation, source windows, one-time authorization, mock dispatch and deduplication"
+)

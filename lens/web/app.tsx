@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  ScanSearch,
   LayoutDashboard,
   Radio,
   Activity,
@@ -28,6 +29,7 @@ import {
 } from 'lucide-react'
 import '@fontsource-variable/manrope'
 import './style.css'
+import { Incidents } from './incidents'
 import { Metrics } from './metrics'
 import { Live } from './live'
 import { Chat } from './chat'
@@ -39,6 +41,7 @@ const pages = [
   ['overview', 'Обзор', LayoutDashboard, 'Обзор трафика'],
   ['live', 'Проекты', Radio, 'Проекты и поток логов'],
   ['metrics', 'Метрики', Activity, 'Метрики контейнеров'],
+  ['incidents', 'Инциденты', ScanSearch, 'Расследование инцидентов'],
   ['logs', 'Журнал', Logs, 'Журнал запросов'],
   ['routes', 'Маршруты', Route, 'Маршруты'],
   ['search', 'Bloody Search', Search, 'Bloody Search'],
@@ -72,7 +75,7 @@ function App() {
   const [busy, loading] = useState('')
   const [problem, warn] = useState('')
   const [drag, dragging] = useState(false)
-  const analytics = !['search', 'sources', 'rag', 'live', 'metrics'].includes(page)
+  const analytics = !['search', 'sources', 'rag', 'live', 'metrics', 'incidents'].includes(page)
   const { data, error } = useData<Report>(
     src && ['overview', 'routes'].includes(page) ? url('overview', { id: src.id, minutes }) : '',
   )
@@ -172,7 +175,7 @@ function App() {
     }
   }, [busy, upload])
   useEffect(() => {
-    document.title = page === 'search' ? 'Bloody Search' : title + ' · Bloody Lens'
+    document.title = page === 'search' ? 'Bloody Search' : title + ' · Bloody Lens v0.3'
   }, [page])
   if (!src) return <State error={err} />
   const time = (ms: number) =>
@@ -244,7 +247,7 @@ function App() {
           <HardDrive />
           <div>
             Локальные данные
-            <small>{bytes(sources.reduce((n, s) => n + s.size, 0))} · Docker · v0.2</small>
+            <small>{bytes(sources.reduce((n, s) => n + s.size, 0))} · Docker · v0.3</small>
           </div>
           <i />
         </div>
@@ -339,6 +342,7 @@ function App() {
               )}
             </div>
           )}
+          {page === 'incidents' && <Incidents />}
           {page === 'metrics' && <Metrics />}
           {page === 'live' && (
             <Live

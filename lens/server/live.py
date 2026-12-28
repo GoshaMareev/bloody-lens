@@ -60,6 +60,8 @@ def init():
     ) ENGINE=MergeTree PARTITION BY toDate(at) ORDER BY (project, at, source)
     TTL toDateTime(at) + INTERVAL 7 DAY DELETE""")
     ch("ALTER TABLE events ADD COLUMN IF NOT EXISTS received_ns UInt64 DEFAULT 0")
+    ch("ALTER TABLE events ADD COLUMN IF NOT EXISTS cid String DEFAULT ''")
+    ch("ALTER TABLE events ADD COLUMN IF NOT EXISTS event_ms UInt64 DEFAULT 0")
     threading.Thread(target=writer, daemon=True).start()
 
 
