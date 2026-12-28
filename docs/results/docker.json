@@ -1,0 +1,393 @@
+{
+  "bytes": 104857657,
+  "host": {
+    "arch": "aarch64",
+    "cores": 8,
+    "os": "Linux 7.0.14-linuxkit"
+  },
+  "languages": {
+    "blood": {
+      "binary_bytes": 264368,
+      "build_s": 2.060237584000106,
+      "compiler": "blood 0.0.25 (#39b35b9a, store vintage #e480e909)",
+      "lines": 67,
+      "median": {
+        "cpu_pct": 91.55222685113858,
+        "mib_s": 245.6338785661954,
+        "records_s": 4064133.1285771374,
+        "rss_bytes": 4624384.0,
+        "seconds": 0.4071101875
+      },
+      "nonblank": 61,
+      "samples": [
+        {
+          "cpu_pct": 91.39999821108957,
+          "position": 3,
+          "round": 1,
+          "rss_bytes": 4624384,
+          "seconds": 0.405274625,
+          "system_s": 0.007182,
+          "user_s": 0.363239
+        },
+        {
+          "cpu_pct": 91.53074104551104,
+          "position": 2,
+          "round": 2,
+          "rss_bytes": 4624384,
+          "seconds": 0.420123333,
+          "system_s": 0.014318,
+          "user_s": 0.370224
+        },
+        {
+          "cpu_pct": 91.57371265676612,
+          "position": 1,
+          "round": 3,
+          "rss_bytes": 4612096,
+          "seconds": 0.418587375,
+          "system_s": 0.013323,
+          "user_s": 0.369993
+        },
+        {
+          "cpu_pct": 91.38615836248518,
+          "position": 3,
+          "round": 4,
+          "rss_bytes": 4624384,
+          "seconds": 0.413774916,
+          "system_s": 0.01742,
+          "user_s": 0.360713
+        },
+        {
+          "cpu_pct": 91.65269921873931,
+          "position": 2,
+          "round": 5,
+          "rss_bytes": 4624384,
+          "seconds": 0.404408166,
+          "system_s": 0.01117,
+          "user_s": 0.359481
+        },
+        {
+          "cpu_pct": 91.58280774405895,
+          "position": 1,
+          "round": 6,
+          "rss_bytes": 4493312,
+          "seconds": 0.40894575,
+          "system_s": 0.010986,
+          "user_s": 0.363538
+        },
+        {
+          "cpu_pct": 91.52615149821001,
+          "position": 3,
+          "round": 7,
+          "rss_bytes": 4624384,
+          "seconds": 0.382981251,
+          "system_s": 0.012192,
+          "user_s": 0.338336
+        },
+        {
+          "cpu_pct": 91.58164967569708,
+          "position": 2,
+          "round": 8,
+          "rss_bytes": 4624384,
+          "seconds": 0.396665709,
+          "system_s": 0.01522,
+          "user_s": 0.348053
+        },
+        {
+          "cpu_pct": 89.04571077004937,
+          "position": 1,
+          "round": 9,
+          "rss_bytes": 4624384,
+          "seconds": 0.4510425,
+          "system_s": 0.029412,
+          "user_s": 0.372222
+        },
+        {
+          "cpu_pct": 91.66737381369722,
+          "position": 3,
+          "round": 10,
+          "rss_bytes": 4624384,
+          "seconds": 0.386388292,
+          "system_s": 0.021232,
+          "user_s": 0.33296
+        }
+      ]
+    },
+    "go": {
+      "binary_bytes": 3713356,
+      "build_s": 2.6007574590000786,
+      "compiler": "go version go1.27.5 linux/arm64",
+      "lines": 91,
+      "median": {
+        "cpu_pct": 103.51434150419556,
+        "mib_s": 85.86253711886317,
+        "records_s": 1420637.835649435,
+        "rss_bytes": 17895424.0,
+        "seconds": 1.1646529175
+      },
+      "nonblank": 84,
+      "samples": [
+        {
+          "cpu_pct": 100.65357817147837,
+          "position": 2,
+          "round": 1,
+          "rss_bytes": 17870848,
+          "seconds": 1.229169417,
+          "system_s": 0.039876,
+          "user_s": 1.197327
+        },
+        {
+          "cpu_pct": 103.85103706006622,
+          "position": 1,
+          "round": 2,
+          "rss_bytes": 17764352,
+          "seconds": 1.166272417,
+          "system_s": 0.033949,
+          "user_s": 1.177237
+        },
+        {
+          "cpu_pct": 103.89597165236023,
+          "position": 3,
+          "round": 3,
+          "rss_bytes": 17920000,
+          "seconds": 1.165891209,
+          "system_s": 0.01902,
+          "user_s": 1.192294
+        },
+        {
+          "cpu_pct": 103.6530317442374,
+          "position": 2,
+          "round": 4,
+          "rss_bytes": 19574784,
+          "seconds": 1.208609125,
+          "system_s": 0.032303,
+          "user_s": 1.220457
+        },
+        {
+          "cpu_pct": 103.25003426594364,
+          "position": 1,
+          "round": 5,
+          "rss_bytes": 17813504,
+          "seconds": 1.163414626,
+          "system_s": 0.033794,
+          "user_s": 1.167432
+        },
+        {
+          "cpu_pct": 103.0934873899945,
+          "position": 3,
+          "round": 6,
+          "rss_bytes": 15990784,
+          "seconds": 1.149145334,
+          "system_s": 0.018979,
+          "user_s": 1.165715
+        },
+        {
+          "cpu_pct": 103.37565126415373,
+          "position": 2,
+          "round": 7,
+          "rss_bytes": 18010112,
+          "seconds": 1.188125042,
+          "system_s": 0.032634,
+          "user_s": 1.195598
+        },
+        {
+          "cpu_pct": 103.18721727720812,
+          "position": 1,
+          "round": 8,
+          "rss_bytes": 17866752,
+          "seconds": 1.162425959,
+          "system_s": 0.024968,
+          "user_s": 1.174507
+        },
+        {
+          "cpu_pct": 103.78553251139145,
+          "position": 3,
+          "round": 9,
+          "rss_bytes": 17997824,
+          "seconds": 1.152902501,
+          "system_s": 0.023792,
+          "user_s": 1.172754
+        },
+        {
+          "cpu_pct": 103.91327437762806,
+          "position": 2,
+          "round": 10,
+          "rss_bytes": 17977344,
+          "seconds": 1.161737042,
+          "system_s": 0.025213,
+          "user_s": 1.181986
+        }
+      ]
+    },
+    "rust": {
+      "binary_bytes": 728576,
+      "build_s": 5.110969002000047,
+      "compiler": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+      "lines": 94,
+      "median": {
+        "cpu_pct": 94.03596585255518,
+        "mib_s": 168.96324357845302,
+        "records_s": 2795579.8269658666,
+        "rss_bytes": 8458240.0,
+        "seconds": 0.5918450205000001
+      },
+      "nonblank": 89,
+      "samples": [
+        {
+          "cpu_pct": 94.01579195605343,
+          "position": 1,
+          "round": 1,
+          "rss_bytes": 8458240,
+          "seconds": 0.583315833,
+          "system_s": 0.010908,
+          "user_s": 0.537501
+        },
+        {
+          "cpu_pct": 94.01204689228516,
+          "position": 3,
+          "round": 2,
+          "rss_bytes": 8572928,
+          "seconds": 0.613320334,
+          "system_s": 0.016044,
+          "user_s": 0.560551
+        },
+        {
+          "cpu_pct": 93.98888091257396,
+          "position": 2,
+          "round": 3,
+          "rss_bytes": 8458240,
+          "seconds": 0.581369833,
+          "system_s": 0.016951,
+          "user_s": 0.529472
+        },
+        {
+          "cpu_pct": 94.08807548621662,
+          "position": 1,
+          "round": 4,
+          "rss_bytes": 8441856,
+          "seconds": 0.597155375,
+          "system_s": 0.014837,
+          "user_s": 0.547015
+        },
+        {
+          "cpu_pct": 93.94202162412537,
+          "position": 3,
+          "round": 5,
+          "rss_bytes": 8396800,
+          "seconds": 0.60342325,
+          "system_s": 0.0082,
+          "user_s": 0.558668
+        },
+        {
+          "cpu_pct": 94.14315075941562,
+          "position": 2,
+          "round": 6,
+          "rss_bytes": 8564736,
+          "seconds": 0.586380417,
+          "system_s": 0.008856,
+          "user_s": 0.543181
+        },
+        {
+          "cpu_pct": 94.00167623783487,
+          "position": 1,
+          "round": 7,
+          "rss_bytes": 8458240,
+          "seconds": 0.587892708,
+          "system_s": 0.018749,
+          "user_s": 0.53388
+        },
+        {
+          "cpu_pct": 94.28105311777216,
+          "position": 3,
+          "round": 8,
+          "rss_bytes": 8458240,
+          "seconds": 0.595797333,
+          "system_s": 0.020538,
+          "user_s": 0.541186
+        },
+        {
+          "cpu_pct": 94.05613974905692,
+          "position": 2,
+          "round": 9,
+          "rss_bytes": 8650752,
+          "seconds": 0.554469917,
+          "system_s": 0.012222,
+          "user_s": 0.509291
+        },
+        {
+          "cpu_pct": 96.99908117344029,
+          "position": 1,
+          "round": 10,
+          "rss_bytes": 8441856,
+          "seconds": 1.383583209,
+          "system_s": 0.018986,
+          "user_s": 1.323077
+        }
+      ]
+    }
+  },
+  "report": {
+    "errors_4xx": 115830,
+    "errors_5xx": 66039,
+    "invalid": 0,
+    "p95_ms": 415,
+    "p99_ms": 615,
+    "requests": 1654550,
+    "routes": {
+      "/api/cart": {
+        "count": 164896,
+        "max_ms": 1014,
+        "total_ms": 12647657
+      },
+      "/api/checkout": {
+        "count": 164990,
+        "max_ms": 1292,
+        "total_ms": 16553000
+      },
+      "/api/feed": {
+        "count": 164942,
+        "max_ms": 1486,
+        "total_ms": 20521753
+      },
+      "/api/health": {
+        "count": 166487,
+        "max_ms": 658,
+        "total_ms": 6767657
+      },
+      "/api/login": {
+        "count": 165382,
+        "max_ms": 763,
+        "total_ms": 8543592
+      },
+      "/api/orders": {
+        "count": 165842,
+        "max_ms": 1153,
+        "total_ms": 14717697
+      },
+      "/api/products": {
+        "count": 165997,
+        "max_ms": 1719,
+        "total_ms": 22602107
+      },
+      "/api/profile": {
+        "count": 165177,
+        "max_ms": 1652,
+        "total_ms": 18602264
+      },
+      "/api/reports": {
+        "count": 165898,
+        "max_ms": 1864,
+        "total_ms": 24657232
+      },
+      "/api/search": {
+        "count": 164939,
+        "max_ms": 969,
+        "total_ms": 10654770
+      }
+    },
+    "total_ms": 156267729,
+    "unique_ips": 65536
+  },
+  "runs": 10,
+  "sha256": "ab8b8c78d51f9a20733f2c35566a48dc9060d519607b0ac5d83eb102f80201f2",
+  "warmups": 1
+}

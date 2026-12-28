@@ -1,0 +1,395 @@
+{
+  "bytes": 104857657,
+  "host": {
+    "arch": "arm64",
+    "cores": 8,
+    "cpu": "Apple M1 Pro",
+    "memory": 17179869184,
+    "os": "macOS 27.3.1"
+  },
+  "languages": {
+    "blood": {
+      "binary_bytes": 285778,
+      "build_s": 1.1858785419972264,
+      "compiler": "blood 0.0.25 (store vintage #e480e909)",
+      "lines": 67,
+      "median": {
+        "cpu_pct": 99.07712997782374,
+        "mib_s": 479.62466723208325,
+        "records_s": 7935625.617927101,
+        "rss_bytes": 5062656.0,
+        "seconds": 0.208496479
+      },
+      "nonblank": 61,
+      "samples": [
+        {
+          "cpu_pct": 98.9769874428402,
+          "position": 3,
+          "round": 1,
+          "rss_bytes": 5472256,
+          "seconds": 0.2152955,
+          "system_s": 0.013084,
+          "user_s": 0.200009
+        },
+        {
+          "cpu_pct": 99.19528302440408,
+          "position": 2,
+          "round": 2,
+          "rss_bytes": 5062656,
+          "seconds": 0.204657917,
+          "system_s": 0.012175,
+          "user_s": 0.19083599999999998
+        },
+        {
+          "cpu_pct": 98.95367428839968,
+          "position": 1,
+          "round": 3,
+          "rss_bytes": 5472256,
+          "seconds": 0.207483958,
+          "system_s": 0.011079,
+          "user_s": 0.194234
+        },
+        {
+          "cpu_pct": 95.01052269817792,
+          "position": 3,
+          "round": 4,
+          "rss_bytes": 5046272,
+          "seconds": 0.302345458,
+          "system_s": 0.014395999999999999,
+          "user_s": 0.272864
+        },
+        {
+          "cpu_pct": 99.15699016511947,
+          "position": 2,
+          "round": 5,
+          "rss_bytes": 5046272,
+          "seconds": 0.206363666,
+          "system_s": 0.012369999999999999,
+          "user_s": 0.19225399999999998
+        },
+        {
+          "cpu_pct": 99.10696196587052,
+          "position": 1,
+          "round": 6,
+          "rss_bytes": 5062656,
+          "seconds": 0.207741208,
+          "system_s": 0.012072,
+          "user_s": 0.193814
+        },
+        {
+          "cpu_pct": 98.8571442000597,
+          "position": 3,
+          "round": 7,
+          "rss_bytes": 5226496,
+          "seconds": 0.2127565,
+          "system_s": 0.012981,
+          "user_s": 0.197344
+        },
+        {
+          "cpu_pct": 99.13991161364243,
+          "position": 2,
+          "round": 8,
+          "rss_bytes": 5472256,
+          "seconds": 0.20925175,
+          "system_s": 0.012938,
+          "user_s": 0.194514
+        },
+        {
+          "cpu_pct": 99.04729798977696,
+          "position": 1,
+          "round": 9,
+          "rss_bytes": 5046272,
+          "seconds": 0.211704917,
+          "system_s": 0.013460999999999999,
+          "user_s": 0.19622699999999998
+        },
+        {
+          "cpu_pct": 99.13996869358866,
+          "position": 3,
+          "round": 10,
+          "rss_bytes": 5062656,
+          "seconds": 0.206702708,
+          "system_s": 0.012320999999999999,
+          "user_s": 0.192604
+        }
+      ]
+    },
+    "go": {
+      "binary_bytes": 3714658,
+      "build_s": 2.7141762920000474,
+      "compiler": "go version go1.27.5 darwin/arm64",
+      "lines": 91,
+      "median": {
+        "cpu_pct": 111.71166254237787,
+        "mib_s": 104.55668705984773,
+        "records_s": 1729941.725362145,
+        "rss_bytes": 18186240.0,
+        "seconds": 0.9564195
+      },
+      "nonblank": 84,
+      "samples": [
+        {
+          "cpu_pct": 111.7705585767113,
+          "position": 2,
+          "round": 1,
+          "rss_bytes": 18219008,
+          "seconds": 0.968662959,
+          "system_s": 0.032365,
+          "user_s": 1.0503149999999999
+        },
+        {
+          "cpu_pct": 112.6724697742144,
+          "position": 1,
+          "round": 2,
+          "rss_bytes": 17563648,
+          "seconds": 0.919173958,
+          "system_s": 0.030968,
+          "user_s": 1.004688
+        },
+        {
+          "cpu_pct": 112.30151925588551,
+          "position": 3,
+          "round": 3,
+          "rss_bytes": 19054592,
+          "seconds": 0.952697708,
+          "system_s": 0.030983999999999998,
+          "user_s": 1.03891
+        },
+        {
+          "cpu_pct": 108.24209094966585,
+          "position": 2,
+          "round": 4,
+          "rss_bytes": 18448384,
+          "seconds": 0.988845458,
+          "system_s": 0.033520999999999995,
+          "user_s": 1.036826
+        },
+        {
+          "cpu_pct": 110.06015560468157,
+          "position": 1,
+          "round": 5,
+          "rss_bytes": 18202624,
+          "seconds": 0.960141292,
+          "system_s": 0.031915,
+          "user_s": 1.024818
+        },
+        {
+          "cpu_pct": 111.42270309031576,
+          "position": 3,
+          "round": 6,
+          "rss_bytes": 18169856,
+          "seconds": 0.946070209,
+          "system_s": 0.029407,
+          "user_s": 1.02473
+        },
+        {
+          "cpu_pct": 104.87910974170498,
+          "position": 2,
+          "round": 7,
+          "rss_bytes": 17842176,
+          "seconds": 1.026292083,
+          "system_s": 0.031545,
+          "user_s": 1.044821
+        },
+        {
+          "cpu_pct": 112.28629145205853,
+          "position": 1,
+          "round": 8,
+          "rss_bytes": 18513920,
+          "seconds": 0.926948416,
+          "system_s": 0.031142,
+          "user_s": 1.009694
+        },
+        {
+          "cpu_pct": 111.65891468071975,
+          "position": 3,
+          "round": 9,
+          "rss_bytes": 17858560,
+          "seconds": 0.9697515,
+          "system_s": 0.030868999999999997,
+          "user_s": 1.051945
+        },
+        {
+          "cpu_pct": 111.76441040403597,
+          "position": 2,
+          "round": 10,
+          "rss_bytes": 17694720,
+          "seconds": 0.95060225,
+          "system_s": 0.030886,
+          "user_s": 1.031549
+        }
+      ]
+    },
+    "rust": {
+      "binary_bytes": 564032,
+      "build_s": 4.056006250000792,
+      "compiler": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "lines": 94,
+      "median": {
+        "cpu_pct": 99.3519510838382,
+        "mib_s": 216.5443105924455,
+        "records_s": 3582831.9433000684,
+        "rss_bytes": 9601024.0,
+        "seconds": 0.46179950000000003
+      },
+      "nonblank": 89,
+      "samples": [
+        {
+          "cpu_pct": 99.33072658110142,
+          "position": 1,
+          "round": 1,
+          "rss_bytes": 9617408,
+          "seconds": 0.466444791,
+          "system_s": 0.015463,
+          "user_s": 0.44786
+        },
+        {
+          "cpu_pct": 99.3831838046322,
+          "position": 3,
+          "round": 2,
+          "rss_bytes": 9601024,
+          "seconds": 0.45495725,
+          "system_s": 0.014223999999999999,
+          "user_s": 0.43792699999999996
+        },
+        {
+          "cpu_pct": 99.30755205100284,
+          "position": 2,
+          "round": 3,
+          "rss_bytes": 9420800,
+          "seconds": 0.452657417,
+          "system_s": 0.013987999999999999,
+          "user_s": 0.435535
+        },
+        {
+          "cpu_pct": 99.45360074589983,
+          "position": 1,
+          "round": 4,
+          "rss_bytes": 9601024,
+          "seconds": 0.461590125,
+          "system_s": 0.014976999999999999,
+          "user_s": 0.44409099999999996
+        },
+        {
+          "cpu_pct": 99.34604003966632,
+          "position": 3,
+          "round": 5,
+          "rss_bytes": 9601024,
+          "seconds": 0.467810292,
+          "system_s": 0.014778999999999999,
+          "user_s": 0.449972
+        },
+        {
+          "cpu_pct": 99.35155466439902,
+          "position": 2,
+          "round": 6,
+          "rss_bytes": 9584640,
+          "seconds": 0.462008875,
+          "system_s": 0.012823,
+          "user_s": 0.44619
+        },
+        {
+          "cpu_pct": 99.41122948395633,
+          "position": 1,
+          "round": 7,
+          "rss_bytes": 8781824,
+          "seconds": 0.458823417,
+          "system_s": 0.014273999999999998,
+          "user_s": 0.44184799999999996
+        },
+        {
+          "cpu_pct": 99.36763075536246,
+          "position": 3,
+          "round": 8,
+          "rss_bytes": 9601024,
+          "seconds": 0.467731792,
+          "system_s": 0.014577999999999999,
+          "user_s": 0.450196
+        },
+        {
+          "cpu_pct": 99.3523475032774,
+          "position": 2,
+          "round": 9,
+          "rss_bytes": 9601024,
+          "seconds": 0.469837917,
+          "system_s": 0.014369,
+          "user_s": 0.452426
+        },
+        {
+          "cpu_pct": 99.32190611184392,
+          "position": 1,
+          "round": 10,
+          "rss_bytes": 9617408,
+          "seconds": 0.457298916,
+          "system_s": 0.0163,
+          "user_s": 0.43789799999999995
+        }
+      ]
+    }
+  },
+  "report": {
+    "errors_4xx": 115830,
+    "errors_5xx": 66039,
+    "invalid": 0,
+    "p95_ms": 415,
+    "p99_ms": 615,
+    "requests": 1654550,
+    "routes": {
+      "/api/cart": {
+        "count": 164896,
+        "max_ms": 1014,
+        "total_ms": 12647657
+      },
+      "/api/checkout": {
+        "count": 164990,
+        "max_ms": 1292,
+        "total_ms": 16553000
+      },
+      "/api/feed": {
+        "count": 164942,
+        "max_ms": 1486,
+        "total_ms": 20521753
+      },
+      "/api/health": {
+        "count": 166487,
+        "max_ms": 658,
+        "total_ms": 6767657
+      },
+      "/api/login": {
+        "count": 165382,
+        "max_ms": 763,
+        "total_ms": 8543592
+      },
+      "/api/orders": {
+        "count": 165842,
+        "max_ms": 1153,
+        "total_ms": 14717697
+      },
+      "/api/products": {
+        "count": 165997,
+        "max_ms": 1719,
+        "total_ms": 22602107
+      },
+      "/api/profile": {
+        "count": 165177,
+        "max_ms": 1652,
+        "total_ms": 18602264
+      },
+      "/api/reports": {
+        "count": 165898,
+        "max_ms": 1864,
+        "total_ms": 24657232
+      },
+      "/api/search": {
+        "count": 164939,
+        "max_ms": 969,
+        "total_ms": 10654770
+      }
+    },
+    "total_ms": 156267729,
+    "unique_ips": 65536
+  },
+  "runs": 10,
+  "sha256": "ab8b8c78d51f9a20733f2c35566a48dc9060d519607b0ac5d83eb102f80201f2",
+  "warmups": 1
+}

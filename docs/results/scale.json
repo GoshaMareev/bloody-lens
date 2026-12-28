@@ -1,0 +1,206 @@
+{
+  "bytes": 1048576570,
+  "host": {
+    "arch": "arm64",
+    "cores": 8,
+    "cpu": "Apple M1 Pro",
+    "memory": 17179869184,
+    "os": "macOS 27.3.1"
+  },
+  "languages": {
+    "blood": {
+      "binary_bytes": 285778,
+      "build_s": 1.1858785419972264,
+      "compiler": "blood 0.0.25 (store vintage #e480e909)",
+      "lines": 67,
+      "median": {
+        "cpu_pct": 99.50008183412127,
+        "mib_s": 489.20370908706565,
+        "records_s": 8094115.568784469,
+        "rss_bytes": 5472256,
+        "seconds": 2.044139333
+      },
+      "nonblank": 61,
+      "samples": [
+        {
+          "cpu_pct": 99.50008183412127,
+          "position": 3,
+          "round": 1,
+          "rss_bytes": 5046272,
+          "seconds": 2.040817417,
+          "system_s": 0.117645,
+          "user_s": 1.91297
+        },
+        {
+          "cpu_pct": 99.53916917883423,
+          "position": 2,
+          "round": 2,
+          "rss_bytes": 5521408,
+          "seconds": 2.056955083,
+          "system_s": 0.115274,
+          "user_s": 1.932202
+        },
+        {
+          "cpu_pct": 99.49938182614092,
+          "position": 1,
+          "round": 3,
+          "rss_bytes": 5472256,
+          "seconds": 2.044139333,
+          "system_s": 0.113428,
+          "user_s": 1.920478
+        }
+      ]
+    },
+    "go": {
+      "binary_bytes": 3714658,
+      "build_s": 2.7141762920000474,
+      "compiler": "go version go1.27.5 darwin/arm64",
+      "lines": 91,
+      "median": {
+        "cpu_pct": 111.3750274093878,
+        "mib_s": 104.39812962963704,
+        "records_s": 1727318.3148266652,
+        "rss_bytes": 19120128,
+        "seconds": 9.578720875
+      },
+      "nonblank": 84,
+      "samples": [
+        {
+          "cpu_pct": 111.3750274093878,
+          "position": 2,
+          "round": 1,
+          "rss_bytes": 19120128,
+          "seconds": 9.578720875,
+          "system_s": 0.26861199999999996,
+          "user_s": 10.399691
+        },
+        {
+          "cpu_pct": 110.16249630092223,
+          "position": 1,
+          "round": 2,
+          "rss_bytes": 19087360,
+          "seconds": 9.605857125,
+          "system_s": 0.289221,
+          "user_s": 10.292831
+        },
+        {
+          "cpu_pct": 111.43451592675237,
+          "position": 3,
+          "round": 3,
+          "rss_bytes": 19202048,
+          "seconds": 9.557343083,
+          "system_s": 0.273346,
+          "user_s": 10.376833
+        }
+      ]
+    },
+    "rust": {
+      "binary_bytes": 564032,
+      "build_s": 4.056006250000792,
+      "compiler": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "lines": 94,
+      "median": {
+        "cpu_pct": 99.3740001148047,
+        "mib_s": 216.71499495352003,
+        "records_s": 3585655.9998610863,
+        "rss_bytes": 9633792,
+        "seconds": 4.614357875
+      },
+      "nonblank": 89,
+      "samples": [
+        {
+          "cpu_pct": 99.56674771340296,
+          "position": 1,
+          "round": 1,
+          "rss_bytes": 9650176,
+          "seconds": 4.5362715,
+          "system_s": 0.130484,
+          "user_s": 4.386134
+        },
+        {
+          "cpu_pct": 98.68645169721117,
+          "position": 3,
+          "round": 2,
+          "rss_bytes": 9633792,
+          "seconds": 4.710076125,
+          "system_s": 0.139159,
+          "user_s": 4.509048
+        },
+        {
+          "cpu_pct": 99.3740001148047,
+          "position": 2,
+          "round": 3,
+          "rss_bytes": 8830976,
+          "seconds": 4.614357875,
+          "system_s": 0.137427,
+          "user_s": 4.448045
+        }
+      ]
+    }
+  },
+  "report": {
+    "errors_4xx": 1158300,
+    "errors_5xx": 660390,
+    "invalid": 0,
+    "p95_ms": 415,
+    "p99_ms": 615,
+    "requests": 16545500,
+    "routes": {
+      "/api/cart": {
+        "count": 1648960,
+        "max_ms": 1014,
+        "total_ms": 126476570
+      },
+      "/api/checkout": {
+        "count": 1649900,
+        "max_ms": 1292,
+        "total_ms": 165530000
+      },
+      "/api/feed": {
+        "count": 1649420,
+        "max_ms": 1486,
+        "total_ms": 205217530
+      },
+      "/api/health": {
+        "count": 1664870,
+        "max_ms": 658,
+        "total_ms": 67676570
+      },
+      "/api/login": {
+        "count": 1653820,
+        "max_ms": 763,
+        "total_ms": 85435920
+      },
+      "/api/orders": {
+        "count": 1658420,
+        "max_ms": 1153,
+        "total_ms": 147176970
+      },
+      "/api/products": {
+        "count": 1659970,
+        "max_ms": 1719,
+        "total_ms": 226021070
+      },
+      "/api/profile": {
+        "count": 1651770,
+        "max_ms": 1652,
+        "total_ms": 186022640
+      },
+      "/api/reports": {
+        "count": 1658980,
+        "max_ms": 1864,
+        "total_ms": 246572320
+      },
+      "/api/search": {
+        "count": 1649390,
+        "max_ms": 969,
+        "total_ms": 106547700
+      }
+    },
+    "total_ms": 1562677290,
+    "unique_ips": 65536
+  },
+  "runs": 3,
+  "sha256": "e2be252b4ad7c9abb744efd19e70c3cab69083207c476458eff77ac5fc138fca",
+  "warmups": 1
+}
