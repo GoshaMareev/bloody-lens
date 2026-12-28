@@ -1,0 +1,19 @@
+{
+  "name": "bloody-lens",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && esbuild app.tsx --bundle --minify --outfile=dist/app.js --loader:.woff2=file --loader:.woff=file --define:process.env.NODE_ENV='\"production\"'"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.2.5",
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.17",
+    "@types/react-dom": "18.3.5",
+    "typescript": "5.7.2",
+    "esbuild": "0.25.12"
+  }
+}

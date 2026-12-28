@@ -1,0 +1,6 @@
+Package {
+    name: "search"
+    entry: "search.main"
+    caps: [.Env, .Stdio]
+    deps: [Dep { name: "regex" }]
+}

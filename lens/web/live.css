@@ -1,0 +1,249 @@
+.live {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.stream-line {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.stream-line .push {
+  margin-left: auto;
+}
+.stream-top .select {
+  min-width: 178px;
+}
+.live .btn {
+  transition:
+    transform 0.15s,
+    background-color 0.15s;
+}
+.live .btn:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+.live .btn:active {
+  transform: translateY(1px);
+}
+.live .btn:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.connector {
+  padding: 20px;
+}
+.connector p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 10px 0 0;
+}
+.connector .stream-line {
+  margin-top: 14px;
+}
+.connector code {
+  color: var(--mint);
+  overflow-wrap: anywhere;
+  flex: 1 1 200px;
+}
+.connector .icon {
+  float: right;
+}
+.live .field {
+  min-width: 0;
+  width: auto;
+}
+.controls .field {
+  flex: 1 1 180px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.controls input {
+  width: 100%;
+  min-width: 0;
+}
+.volume {
+  padding: 18px 20px 11px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.volume strong {
+  font-size: 14px;
+  color: var(--text);
+}
+.volume b {
+  margin-left: 5px;
+}
+.histogram {
+  display: flex;
+  gap: 3px;
+  height: 90px;
+  margin-top: 20px;
+  align-items: stretch;
+  background: repeating-linear-gradient(
+    to top,
+    var(--line) 0 1px,
+    transparent 1px 30px
+  );
+}
+.histogram > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.histogram i {
+  background: #66ceb8;
+  border-radius: 2px;
+  opacity: 0.85;
+}
+.histogram > div:hover {
+  background: #30343a;
+}
+.stream-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--sub);
+  margin-top: 6px;
+}
+.tail {
+  overflow: hidden;
+}
+.tail .stream-line {
+  padding: 16px 18px;
+}
+.tail .push,
+.tail footer,
+.log-line.labels {
+  font-size: 11px;
+  color: var(--sub);
+}
+.tail .fresh:before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 7px;
+  background: var(--mint);
+  box-shadow: 0 0 9px #58dabe88;
+}
+.log-line {
+  display: grid;
+  grid-template-columns: 106px 72px minmax(98px, 15%) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding: 9px 18px;
+  font-size: 12px;
+  color: #b0b4c0;
+}
+.log-line.labels {
+  background: #1c1d22;
+}
+summary.log-line {
+  cursor: pointer;
+  list-style: none;
+  font-family: ui-monospace, monospace;
+}
+.log-line::-webkit-details-marker {
+  display: none;
+}
+summary.log-line:hover,
+.tail details[open] {
+  background: #202126;
+}
+.log-line > * {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.log-line code {
+  color: #e2e4ed;
+  white-space: pre;
+}
+.log-line b {
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.log-line .info {
+  color: #83b8ff;
+}
+.log-line .warn {
+  color: #fac977;
+}
+.log-line .error {
+  color: var(--red);
+}
+.tail pre {
+  margin: 0;
+  padding: 12px 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #c5d2db;
+  background: var(--bg);
+}
+.tail p {
+  padding: 25px 18px;
+  text-align: center;
+}
+.tail footer {
+  border-top: 1px solid var(--line);
+  padding: 12px 18px;
+}
+@media (max-width: 740px) {
+  .stream-line .push {
+    margin-left: 0;
+  }
+  .log-line {
+    grid-template-columns: 94px 50px minmax(0, 1fr);
+    padding: 10px 13px;
+  }
+  .log-line code {
+    grid-column: 1/-1;
+  }
+  .log-line.labels :last-child {
+    display: none;
+  }
+  .stream-line {
+    gap: 8px;
+  }
+  .stream-top .select,
+  .stream-top .btn,
+  .controls .select {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .stream-top .select select {
+    width: 100%;
+  }
+  .volume {
+    padding: 14px;
+  }
+  .histogram {
+    gap: 1px;
+    height: 60px;
+  }
+  .controls .field {
+    flex-basis: 100%;
+  }
+  .controls .btn {
+    flex: auto;
+  }
+  .tail .stream-line {
+    justify-content: space-between;
+  }
+  .volume strong {
+    width: 100%;
+  }
+}
+.live h3 {
+  margin: 0;
+}
+.live .connector input {
+  max-width: 100%;
+}

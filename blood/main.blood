@@ -1,0 +1,67 @@
+namespace bloody
+
+@derive(std.Json)
+struct Event { ip: str, path: str, status: u64, ms: u64 }
+
+@derive(Copy, std.Json)
+struct Route { count: u64 = 0, total_ms: u64 = 0, max_ms: u64 = 0 }
+
+@derive(std.Json)
+struct Report {
+    requests: u64 = 0,
+    invalid: u64 = 0,
+    errors_4xx: u64 = 0,
+    errors_5xx: u64 = 0,
+    total_ms: u64 = 0,
+    p95_ms: u64 = 0,
+    p99_ms: u64 = 0,
+    unique_ips: u64 = 0,
+    routes: Map<str, Route> = Map.new(),
+}
+
+fn percentile(hist: Vec<u64>, n: u64, percent: u64) -> u64 {
+    let rank = (n * percent + 99) / 100
+    for ms in 0..hist.len() {
+        if hist[ms] >= rank { return ms }
+        rank -= hist[ms]
+    }
+    0
+}
+
+fn analyze() -> Report needs { std.sys.Stdio } fails { std.sys.IoError, std.io.TooLong } {
+    let input = std.io.StdinLineReader.new(.{ buffer_bytes: 65536 })
+    let ips: std.Set<str> = std.Set.new()
+    let hist: Vec<u64> = Vec.new()
+    let r = Report {}
+    while input.next_line_bytes()? is .Some(line) {
+        let e = std.json.decode_bytes<Event>(line) ?? Event { ip: "", path: "", status: 0, ms: 0 }
+        if e.ip == "" || e.path == "" || e.status < 100 || e.status > 599 || e.ms > 600000 {
+            r.invalid += 1
+            continue
+        }
+        let _ = ips.insert(move e.ip)
+        r.requests += 1
+        if e.status >= 500 { r.errors_5xx += 1 }
+        else if e.status >= 400 { r.errors_4xx += 1 }
+        r.total_ms += e.ms
+        while hist.len() <= e.ms { hist.push(0) }
+        hist[e.ms] += 1
+        let route = r.routes.get(e.path) ?? Route {}
+        route.count += 1
+        route.total_ms += e.ms
+        if route.max_ms < e.ms { route.max_ms = e.ms }
+        r.routes.insert(move e.path, route)
+    }
+    r.p95_ms = percentile(hist, r.requests, 95)
+    r.p99_ms = percentile(hist, r.requests, 99)
+    r.unique_ips = ips.len()
+    move r
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    try {
+        let result = analyze()?
+        std.sys.Stdio.write_out(std.json.encode(result))?
+        0
+    } catch { _ => { std.sys.Stdio.eprintln("I/O error or line exceeds 1 MiB"); 1 } }
+}

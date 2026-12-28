@@ -1,0 +1,61 @@
+name: bloody-lens-app
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: lens
+      POSTGRES_DB: lens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lens_local_pg}
+    volumes: [pg:/var/lib/postgresql/data]
+    networks: [stores]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lens -d lens"]
+      interval: 4s
+      timeout: 3s
+      retries: 25
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8-alpine
+    environment:
+      CLICKHOUSE_USER: lens
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-lens_local_ch}
+      CLICKHOUSE_DB: lens
+    volumes:
+      - events:/var/lib/clickhouse
+      - ./config/local.xml:/etc/clickhouse-server/config.d/local.xml:ro
+    networks: [stores]
+    mem_limit: 1800m
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --user lens --password \"$$CLICKHOUSE_PASSWORD\" --database lens --query 'SELECT 1'"]
+      interval: 8s
+      timeout: 5s
+      retries: 24
+  lens:
+    build: .
+    image: bloody-lens-app:0.1
+    depends_on:
+      postgres: {condition: service_healthy}
+      clickhouse: {condition: service_healthy}
+    networks: [default, stores]
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:-lens_local_pg}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-lens_local_ch}
+    ports: ["127.0.0.1:${LENS_PORT:-7310}:8080"]
+    volumes: [library:/data]
+    init: true
+    user: '10001:10001'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:rw,nosuid,noexec,size=256m"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/api/health',timeout=4)"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+networks:
+  stores:
+    internal: true
+volumes:
+  pg:
+  events:
+  library:

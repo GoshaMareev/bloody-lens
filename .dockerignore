@@ -1,0 +1,8 @@
+*
+!blood/
+!lens/
+lens/*.png
+**/node_modules
+**/dist
+**/__pycache__
+!vendor/

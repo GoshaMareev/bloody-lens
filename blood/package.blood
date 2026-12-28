@@ -1,0 +1,5 @@
+Package {
+    name: "bloody"
+    entry: "bloody.main"
+    caps: [.Stdio]
+}

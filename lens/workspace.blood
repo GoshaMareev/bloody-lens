@@ -1,0 +1,1 @@
+Workspace { members: ["search","pkg/regex","pkg/verify"] }
