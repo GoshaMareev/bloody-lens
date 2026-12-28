@@ -1,6 +1,9 @@
 """Black-box checks against a disposable Compose project, no OpenRouter calls."""
 
 import json
+import time
+import live
+import metrics
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from urllib.parse import urlencode
@@ -61,3 +64,36 @@ assert (
 print(
     "OK: projects, validation, event isolation, filters, snapshot, Blood, Search, RAG preview and text logs"
 )
+
+# Feed deterministic data into the isolated ClickHouse. The integration
+# environment doesn't need a collector or access to the host Docker daemon.
+monitor = metrics.Monitor()
+start = int(time.time() * 1000) - 50000
+samples = []
+for i in range(10):
+    sample = dict(
+        cid="1" * 64,
+        name="test-probe",
+        ram=2000,
+        capacity=50000,
+        rx=1,
+        tx=1,
+        cpu={6: 80, 7: 65}.get(i, 2),
+    )
+    samples.extend(monitor.observe(dict(stamp=start + i * 5000, rows=[sample])))
+live.ch(
+    "INSERT INTO metrics FORMAT JSONEachRow",
+    b"\n".join(json.dumps(row).encode() for row in samples),
+)
+data = call("metrics", minutes=15)
+assert data["selected"] == sample["cid"]
+assert not data["containers"][0]["alerts"]
+assert any("cpu" in row["flags"] for row in data["series"])
+(episode,) = data["incidents"]
+assert (
+    episode["peak"] == 80
+    and episode["metric"] == "cpu"
+    and episode["started"] == start + 30000
+)
+call("metrics", minutes=5, expected=400)
+print("OK: ClickHouse metrics, chart, incident peak, recovery and interval validation")

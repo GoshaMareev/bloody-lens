@@ -29,9 +29,32 @@ services:
       interval: 8s
       timeout: 5s
       retries: 24
+  collector:
+    build: ./collector
+    image: bloody-lens-collector:0.2
+    network_mode: none
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    pids_limit: 32
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        read_only: true
+        bind: {create_host_path: false}
+      - samples:/samples
+    healthcheck:
+      test: ["CMD","python","-Ic","import os,time; assert time.time()-os.stat('/samples/current.json').st_mtime < 20"]
+      interval: 10s
+      timeout: 4s
+      retries: 3
   lens:
     build: .
-    image: bloody-lens-app:0.1
+    image: bloody-lens-app:0.2
     depends_on:
       postgres: {condition: service_healthy}
       clickhouse: {condition: service_healthy}
@@ -40,7 +63,7 @@ services:
       PGPASSWORD: ${POSTGRES_PASSWORD:-lens_local_pg}
       CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-lens_local_ch}
     ports: ["127.0.0.1:${LENS_PORT:-7310}:8080"]
-    volumes: [library:/data]
+    volumes: [library:/data, samples:/samples:ro]
     init: true
     user: '10001:10001'
     read_only: true
@@ -59,3 +82,4 @@ volumes:
   pg:
   events:
   library:
+  samples:

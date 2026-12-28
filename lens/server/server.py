@@ -14,6 +14,7 @@ import time
 import urllib.error
 import psycopg
 import live
+import metrics
 import urllib.parse as url
 
 import store
@@ -278,6 +279,9 @@ class Handler(BaseHTTPRequestHandler):
                     store.overview.cache_clear()
                     return self.send({"ok": True})
             return self.send({"error": "Не найдено"}, 404)
+        if path == "/api/metrics":
+            with queries:
+                return self.send(metrics.report(args))
         if path == "/api/projects":
             return self.send(live.projects())
         if path == "/api/live":
@@ -352,6 +356,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     live.init()
+    metrics.init()
     demo()
     print("Bloody Lens + Search ready")
     ThreadingHTTPServer(("0.0.0.0", 8080), Handler).serve_forever()

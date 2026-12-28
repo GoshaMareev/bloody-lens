@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import {
   LayoutDashboard,
   Radio,
+  Activity,
   MessagesSquare,
   Logs,
   Route,
@@ -27,6 +28,7 @@ import {
 } from 'lucide-react'
 import '@fontsource-variable/manrope'
 import './style.css'
+import { Metrics } from './metrics'
 import { Live } from './live'
 import { Chat } from './chat'
 import { Charts, type Filters, type Source, type Report, num, stamp } from './charts'
@@ -36,6 +38,7 @@ import { url, request, useData, post } from './api'
 const pages = [
   ['overview', 'Обзор', LayoutDashboard, 'Обзор трафика'],
   ['live', 'Проекты', Radio, 'Проекты и поток логов'],
+  ['metrics', 'Метрики', Activity, 'Метрики контейнеров'],
   ['logs', 'Журнал', Logs, 'Журнал запросов'],
   ['routes', 'Маршруты', Route, 'Маршруты'],
   ['search', 'Bloody Search', Search, 'Bloody Search'],
@@ -69,7 +72,7 @@ function App() {
   const [busy, loading] = useState('')
   const [problem, warn] = useState('')
   const [drag, dragging] = useState(false)
-  const analytics = !['search', 'sources', 'rag', 'live'].includes(page)
+  const analytics = !['search', 'sources', 'rag', 'live', 'metrics'].includes(page)
   const { data, error } = useData<Report>(
     src && ['overview', 'routes'].includes(page) ? url('overview', { id: src.id, minutes }) : '',
   )
@@ -241,7 +244,7 @@ function App() {
           <HardDrive />
           <div>
             Локальные данные
-            <small>{bytes(sources.reduce((n, s) => n + s.size, 0))} · Docker · v0.1</small>
+            <small>{bytes(sources.reduce((n, s) => n + s.size, 0))} · Docker · v0.2</small>
           </div>
           <i />
         </div>
@@ -336,6 +339,7 @@ function App() {
               )}
             </div>
           )}
+          {page === 'metrics' && <Metrics />}
           {page === 'live' && (
             <Live
               open={async (item) => {
