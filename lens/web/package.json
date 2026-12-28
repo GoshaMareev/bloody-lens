@@ -1,5 +1,6 @@
 {
   "name": "bloody-lens",
+  "license": "Apache-2.0",
   "private": true,
   "scripts": {
     "build": "tsc --noEmit && esbuild app.tsx --bundle --minify --outfile=dist/app.js --loader:.woff2=file --loader:.woff=file --define:process.env.NODE_ENV='\"production\"'"

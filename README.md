@@ -2,7 +2,7 @@
 
 **Bloody Lens** помогает понять, что происходило в Docker-контейнере во время сбоя. Он связывает всплески CPU, памяти и сетевого трафика с HTTP-ошибками, сравнивает задержки до и во время инцидента и подбирает инструкцию для проверки гипотезы.
 
-[Запуск](#запуск) · [Результаты и методика](docs/results/README.md) · [Пример расследования](docs/incidents.md) · [Устройство сборщика](docs/metrics.md)
+[Запуск](#запуск) · [Результаты и методика](docs/results/README.md) · [Пример расследования](docs/incidents.md) · [Устройство сборщика](docs/metrics.md) · [Apache 2.0](LICENSE)
 
 ![Автоматическое расследование всплеска 503 в Bloody Lens](docs/incidents.png)
 
@@ -107,4 +107,10 @@ curl -fsS http://127.0.0.1:7310/api/live/ingest \
 
 ## Исходники
 
-Проект вырос из эксперимента Bloody Logs. [Архив замеров](docs/results/README.md) перенесён из ревизии `a3395359eefaa9411d4a7418693894e0e77a87c7` вместе с описанием методики. В `vendor/blood-libs.tar.gz` находятся пакеты `pkg/regex` и `pkg/verify` из [Blood v0.0.25](https://github.com/anomalyco/blood/tree/427981f4d5a53da52eaa1f70b75170bd23c2de46). [Лицензия Blood](vendor/BLOOD-LICENSE) · [Лицензия Unicode](vendor/UNICODE-LICENSE.txt).
+Проект вырос из эксперимента Bloody Logs. [Архив замеров](docs/results/README.md) перенесён из ревизии `a3395359eefaa9411d4a7418693894e0e77a87c7` вместе с описанием методики.
+
+## Лицензия
+
+Код и документация Bloody Lens распространяются по лицензии [Apache License 2.0](LICENSE) (`Apache-2.0`), если для отдельных файлов не указано иное.
+
+Сторонние компоненты сохраняют свои лицензии. Архив `vendor/blood-libs.tar.gz` содержит пакеты `pkg/regex` и `pkg/verify` из [Blood v0.0.25](https://github.com/anomalyco/blood/tree/427981f4d5a53da52eaa1f70b75170bd23c2de46). Условия для них и данных Unicode приведены в [MIT License для Blood](vendor/BLOOD-LICENSE) и [Unicode License v3](vendor/UNICODE-LICENSE.txt).
